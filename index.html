@@ -731,8 +731,8 @@
                         <input type="text" id="create-room-code-input" maxlength="5" placeholder="例如: 50101" oninput="this.value=this.value.replace(/[^0-9]/g,'')" style="width:100%; padding:10px; font-size:20px; text-align:center; border:2px solid #2ecc71; border-radius:8px; font-weight:bold;">
                     </div>
                     <div style="margin-bottom:15px;">
-                        <label style="font-size:14px; font-weight:900; color:#2c3e50; display:block; margin-bottom:4px;">🔐 設定管理密碼 <span style="color:#e74c3c;">*必填 (日後維護用)</span>：</label>
-                        <input type="password" id="create-room-pin-input" maxlength="12" placeholder="請自訂管理密碼" style="width:100%; padding:10px; font-size:18px; text-align:center; border:2px solid #bdc3c7; border-radius:8px; font-weight:bold;">
+                        <label style="font-size:14px; font-weight:900; color:#2c3e50; display:block; margin-bottom:4px;">🔐 共用密碼 <span style="color:#16a34a;">（選填：要讓其他老師一起改題目才需要；不填＝只有您本人能改）</span>：</label>
+                        <input type="password" id="create-room-pin-input" maxlength="12" placeholder="不填也可以" style="width:100%; padding:10px; font-size:18px; text-align:center; border:2px solid #bdc3c7; border-radius:8px; font-weight:bold;">
                     </div>
                     <div style="display:flex; justify-content:center; gap:10px;">
                         <button class="btn-secondary" onclick="closeTeacherRoomModal()" style="background:#95a5a6;">取消</button>
@@ -747,7 +747,7 @@
                         <input type="text" id="maintain-room-code-input" maxlength="5" placeholder="例如: 50101" oninput="this.value=this.value.replace(/[^0-9]/g,'')" style="width:100%; padding:10px; font-size:20px; text-align:center; border:2px solid #3498db; border-radius:8px; font-weight:bold;">
                     </div>
                     <div style="margin-bottom:18px;">
-                        <label style="font-size:14px; font-weight:900; color:#2c3e50; display:block; margin-bottom:4px;">🔐 輸入該代碼的管理密碼：</label>
+                        <label style="font-size:14px; font-weight:900; color:#2c3e50; display:block; margin-bottom:4px;">🔐 輸入該代碼的管理密碼（自己建立的代碼不用填）：</label>
                         <input type="password" id="maintain-room-pin-input" maxlength="12" placeholder="請輸入對應管理密碼" onkeydown="if(event.key==='Enter') submitMaintainRoom()" style="width:100%; padding:10px; font-size:18px; text-align:center; border:2px solid #bdc3c7; border-radius:8px; font-weight:bold;">
                     </div>
                     <div style="display:flex; justify-content:center; gap:10px;">
@@ -1601,8 +1601,8 @@
             if (rawCode.length !== 5) { showToast('⚠️ 請輸入完整的 5 位數字挑戰代碼！'); return; }
             const code = rawCode.padStart(5, '0');
             if (code === "00000") { showToast('⚠️ 00000 為系統公開挑戰榜！'); return; }
-            const pin = document.getElementById('create-room-pin-input').value.trim();
-            if (!pin) { showToast('⚠️ 請設定管理密碼！'); return; }
+            let pin = document.getElementById('create-room-pin-input').value.trim();
+            if (!pin) pin = 'z' + Math.random().toString(36).slice(2, 9);   // 不填共用密碼：自動產生（老師本人用教師通行碼就能維護）
 
             const defaultCfg = getDefaultParams();
             defaultCfg.roomPin = pin;
