@@ -895,7 +895,7 @@
                         <label>🏷️ 單元名稱: <input type="text" id="set-title" placeholder="請輸入單元名稱（必填）" value="質數挑戰賽" style="width:140px;"></label>
                         <label>⏳ 時間(秒): <input type="number" id="set-time" value="90" style="width:60px;"></label>
                         <label>⚡ 地鼠速度(1-10): <input type="number" id="set-speed" value="5" style="width:55px;"></label>
-                        <label>⚡ 初始雷神槌: <input type="number" id="set-nitro" value="1" style="width:55px;"></label>
+                        <details class="adv-set" style="display:inline-block; vertical-align:middle;"><summary style="cursor:pointer; font-weight:900; color:#64748b; font-size:13px;">⚙️ 進階設定</summary><label title="⚡ 雷神槌：震碎場上所有錯誤陷阱和炸彈">🎁 開場送道具: <input type="number" id="set-nitro" value="0" style="width:55px;"> 個 <span style="font-size:12px; color:#64748b; font-weight:normal;">（⚡ 雷神槌：震碎場上所有錯誤陷阱和炸彈；預設 0＝不送）</span></label></details>
                         <label><input type="checkbox" id="set-pause"> 允許暫停 (預設關閉)</label>
                         <label title="街機風效果音＋背景節奏音樂；關掉就是原本的柔和音效"><input type="checkbox" id="set-lively" checked> 🎉 熱鬧音效（含背景音樂）</label>
                         <label><input type="checkbox" id="set-voice" checked> 🔊 語音播報（只念題目）</label>
@@ -1146,11 +1146,11 @@
             window.open(URL.createObjectURL(blob), '_blank');
         }
 
-        // === 1. 預設參數 (暫停預設關閉 allowPause: false，初始雷神槌維持 1 顆 nitroInit: 1) ===
+        // === 1. 預設參數 (暫停預設關閉 allowPause: false，開場道具預設 0 個 nitroInit: 0) ===
         function getDefaultParams() {
             return {
                 title: "質數挑戰賽",
-                time: 90, speed: 5, allowPause: false, enableVoice: true, nitroInit: 1, hitsPerTask: 2,
+                time: 90, speed: 5, allowPause: false, enableVoice: true, nitroInit: 0, hitsPerTask: 2,
                 tasks: [
                     { task: "尋找個位數的質數！", correct: ["2","3","5","7"], wrong: ["1","4","6","8","9"] },
                     { task: "尋找 10~29 的質數！", correct: ["11","13","17","19","23","29"], wrong: ["12","15","21","25","27"] },
@@ -1701,7 +1701,7 @@
             document.getElementById('set-title').value = params.title || "";
             document.getElementById('set-time').value = params.time;
             document.getElementById('set-speed').value = params.speed;
-            document.getElementById('set-nitro').value = params.nitroInit;
+            document.getElementById('set-nitro').value = params.nitroInit !== undefined ? params.nitroInit : 0;
             document.getElementById('set-pause').checked = !!params.allowPause;
             document.getElementById('set-voice').checked = params.enableVoice !== false;
             document.getElementById('set-lively').checked = params.lively !== false;
@@ -4328,7 +4328,7 @@
             isPaused = false; timeLeft = params.time; timeUsed = 0; score = 0; correctCount = 0; wrongCount = 0;
             scorePopTimer = 0; scoreErrorFlashTimer = 0;
             combo = 0; maxCombo = 0; currentHammerIdx = 0;
-            nitroCount = params.nitroInit !== undefined ? Number(params.nitroInit) : 1;
+            nitroCount = params.nitroInit !== undefined ? Number(params.nitroInit) : 0;
             nitroProgress = 0;
             isDashing = 0; dashCooldownTimer = 0; screenShake = 0;
             weaponShortCircuitTimer = 0;
